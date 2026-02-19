@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Guests | EDC-VIT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fffbea',
+                            100: '#fff3c0',
+                            200: '#ffe680',
+                            300: '#ffd147',
+                            400: '#ffb81d',
+                            500: '#ffa500',
+                            600: '#cc7700',
+                            700: '#994d00',
+                            800: '#663300',
+                            900: '#331a00',
+                        },
+                        void: '#0a0a0a',
+                        charcoal: '#1a1a1a',
+                    },
+                    fontFamily: {
+                        header: ['Cinzel Decorative', 'serif'],
+                        body: ['Cormorant Garamond', 'serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'spin-reverse-slow': 'spin 25s linear infinite reverse',
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b38728; 
+            border-radius: 4px;
+        }
+
+        .text-gold-metallic {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .smoke-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Guest Grid Styles */
+        #allGuestsGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            #allGuestsGrid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            #allGuestsGrid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            #allGuestsGrid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+
+        /* Guest Card Styles with Hover Effects */
+        .guest-card {
+            position: relative;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(0, 0, 0, 0.4);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .guest-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .guest-image-container {
+            position: relative;
+            overflow: hidden;
+            background: rgba(212, 175, 55, 0.08);
+            aspect-ratio: 1;
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .guest-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: all 0.5s ease;
+        }
+
+        .guest-card:hover .guest-image {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        /* Name Label (Always Visible) */
+        .guest-name-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.6), transparent);
+            padding: 1rem;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .guest-name-label h3 {
+            font-family: 'Cinzel Decorative', serif;
+            color: #D4AF37;
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            line-height: 1.4;
+        }
+
+        /* Detail Overlay (Visible on Hover) */
+        .guest-detail-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 1));
+            opacity: 0;
+            transition: all 0.5s ease;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1rem;
+            pointer-events: none;
+        }
+
+        .guest-card:hover .guest-detail-overlay {
+            opacity: 1;
+        }
+
+        .guest-details-content {
+            text-align: left;
+        }
+
+        .guest-details-content h3 {
+            font-family: 'Cinzel Decorative', serif;
+            color: #D4AF37;
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .guest-details-content p.title {
+            color: #FCD34D;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .guest-details-content p.bio {
+            color: #D1D5DB;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #D4AF37;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-family: 'Cinzel Decorative', serif;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .back-button:hover {
+            transform: translateX(-4px);
+            color: #FCD34D;
+        }
+
+    </style>
+</head>
+<body class="font-body selection:bg-gold-500 selection:text-black">
+
+    <!-- Atmospheric Smoke Background -->
+    <div class="smoke-container">
+        <div class="absolute top-0 left-0 w-[800px] h-[800px] bg-blue-900/10 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 animate-pulse-slow"></div>
+        <div class="absolute bottom-0 right-0 w-[800px] h-[800px] bg-purple-900/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3 animate-pulse-slow"></div>
+        <div class="absolute top-1/2 left-1/2 w-[600px] h-[600px] bg-gold-900/5 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2"></div>
+    </div>
+
+    <!-- Title (Top Left) -->
+    <div class="fixed top-6 left-6 md:left-10 z-50 flex items-center gap-3 mix-blend-difference pointer-events-none">
+        <i data-lucide="sparkles" class="text-gold-300 w-5 h-5 animate-pulse-slow"></i>
+        <span class="font-header text-lg md:text-xl tracking-[0.2em] text-gold-metallic font-bold uppercase">EDC-VIT</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative min-h-screen z-10 py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Back Button -->
+            <a href="index.html" class="back-button">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Back to Home
+            </a>
+
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <h1 class="font-header text-5xl md:text-6xl text-gold-200 mb-4 tracking-widest">All Previous Guests</h1>
+                <p class="text-gold-100/50 text-sm md:text-base tracking-[0.2em] uppercase">Visionaries Who Shaped Our Journey</p>
+                <div class="h-px w-32 bg-gradient-to-r from-transparent via-gold-500 to-transparent mx-auto mt-6"></div>
+            </div>
+
+            <!-- Guests Grid -->
+            <div id="allGuestsGrid" class="mb-16">
+                <!-- Guest cards will be populated by JavaScript -->
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-gold-900 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <h3 class="font-header text-gold-300 text-lg tracking-widest mb-2">EDC-VIT</h3>
+                <p class="text-gray-500 text-sm">Entrepreneurship Development Cell</p>
+            </div>
+            <div class="text-center">
+                <p class="text-gray-500 text-sm">&copy; 2024 EDC-VIT. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // All Guests Data
+        const allGuestsData = [
+            {
+                id: 1,
+                name: 'Rajan Chopra',
+                title: 'Quantum Computing Educator',
+                image: '/guest-images/rajanchopra.png',
+                bio: 'Expert in Quantum Computing education and innovation.'
+            },
+            {
+                id: 2,
+                name: 'Shivangi Narula',
+                title: 'Founder, Skilldify',
+                image: '/guest-images/shivanginarula.png',
+                bio: 'Founder of Skilldify, empowering learners through innovative skill development.'
+            },
+            {
+                id: 3,
+                name: 'Mr. Vinayak Pai',
+                title: 'Managing Director & CEO, Tata Projects',
+                image: '/guest-images/vinayakpai.png',
+                bio: 'Leading infrastructure and project management at Tata Projects.'
+            },
+            {
+                id: 4,
+                name: 'Dr. Sanjay Arora',
+                title: 'Founder, Shell Ad Inc',
+                image: '/guest-images/sanjayarora.png',
+                bio: 'Founder of Shell Ad Inc, pioneering digital advertising solutions.'
+            },
+            {
+                id: 5,
+                name: 'Raj Vikramaditya (Striver)',
+                title: 'Founder & Educator, TakeUForward',
+                image: '/guest-images/rajvikramaditya.png',
+                bio: 'Founder of TakeUForward, empowering students with competitive programming education.'
+            },
+            {
+                id: 6,
+                name: 'Mr. Gaurav Chaudhary',
+                title: 'Founder, Technical Guruji',
+                image: '/guest-images/gauravchoudhary.png',
+                bio: 'Indian YouTube personality, Forbes India 30 under 30, 22+ million subscribers.'
+            },
+            {
+                id: 7,
+                name: 'Maj. Gen. Yash Mor',
+                title: 'CEO, Save the Himalayas Foundation',
+                image: '/guest-images/yashmor.png',
+                bio: 'Strong military and protective services professional skilled in Crisis Management, Operations Management, Government, Emergency Management, and Intelligence.'
+            },
+            {
+                id: 8,
+                name: 'Mr. Jagdish Mitra',
+                title: 'Chief Strategy Officer, Tech Mahindra',
+                image: '/guest-images/jagdishmitra.png',
+                bio: 'Previously CEO of CanvasM. 25 years of career spanning sales, business development and large deals.'
+            },
+            {
+                id: 9,
+                name: 'Mrs. Kanika Tekriwal',
+                title: 'CEO, JetsetGo',
+                image: '/guest-images/kanikatekriwal.png',
+                bio: 'Youngest richest woman in India. Founded India\'s first aircraft leasing organization.'
+            },
+            {
+                id: 10,
+                name: 'Mr. Ishan Sharma',
+                title: 'Founder, MarkitUp Media',
+                image: '/guest-images/ishansharma.png',
+                bio: 'Author of bestselling book "Crush It on LinkedIn". YouTuber and Educator with 90+ million reach.'
+            },
+            {
+                id: 11,
+                name: 'Mr. Sandeep Jain',
+                title: 'Founder & CEO, GeeksforGeeks',
+                image: '/guest-images/sandeepjain.png',
+                bio: 'IIT Roorkee alumnus and founder of GeeksforGeeks. Worked with DE Shaw and Co. and JIIT Noida as assistant professor.'
+            },
+            {
+                id: 12,
+                name: 'Mr. Nilesh Vohra',
+                title: 'Blockchain & Web3 Influencer',
+                image: '/guest-images/nileshvohra.png',
+                bio: 'Senior industry leader & Technologist. 20 years corporate span including VP & Head of IT (India CTO) at Vodafone, Deputy VP at Axis Bank, Wipro.'
+            },
+            {
+                id: 13,
+                name: 'Mr. Anshul Rustaggi',
+                title: 'Founder, Totality Corp',
+                image: '/guest-images/anshulrustaggii.png',
+                bio: 'Enthusiast in Virtual Gaming. Developing ZionVerse metaverse gaming system. Blockchain enthusiast and NFT/DeFi investor.'
+            },
+            {
+                id: 14,
+                name: 'Mr. Vishnu Korde',
+                title: 'CEO & Chief Architect, StackOS',
+                image: '/guest-images/vishnukorde.png',
+                bio: 'Harvard University alumnus. Skilled in Cryptography, DevOps, Business Planning, Product Management, and CRM.'
+            },
+            {
+                id: 15,
+                name: 'Mr. Harish Uthayakumar',
+                title: 'Co-Founder, BlueLearn',
+                image: '/guest-images/harishuthayakumar.png',
+                bio: 'Featured in Forbes 30U30 Asia. Co-founder of Bluelearn, India\'s largest and smartest student community.'
+            },
+            {
+                id: 16,
+                name: 'Mr. Rishabh Jain',
+                title: 'Creator, Labour Law Advisor',
+                image: '/guest-images/rishabhjain.png',
+                bio: 'Entrepreneur at Qriyo (EdTech) and Quick Payroll (Payroll app for MSMEs). 3+ million YouTube subscribers.'
+            },
+            {
+                id: 17,
+                name: 'Mr. Ashok Ramchandran',
+                title: 'CEO & President, Schindler India',
+                image: '/guest-images/ashokramchandran.png',
+                bio: '30+ years corporate experience. Named one of India\'s brightest business leaders under 40 by Economic Times 40 under 40.'
+            },
+            {
+                id: 18,
+                name: 'Mr. Anant Ladha',
+                title: 'Founder, Invest Aaj for Kal',
+                image: '/guest-images/anantladha.png',
+                bio: 'National bestselling author. Founder and CEO of Invest Aaj for Kal with 2M+ subscribers.'
+            },
+            {
+                id: 19,
+                name: 'Mr. Aditya Arora',
+                title: 'CEO, Faad Network',
+                image: '/guest-images/adityaarora.png',
+                bio: 'Angel Investor and CEO of Faad Network, an investor network platform. Youngest nominee for Padma Shri Award.'
+            },
+            {
+                id: 20,
+                name: 'Mr. Shreyans Sancheti',
+                title: 'Co-Founder, BlueLearn',
+                image: '/guest-images/shreyanssancheti.png',
+                bio: 'TEDx Speaker, BITS Pilani Goa Alumni, and Co-Founder of Bluelearn, the largest student community.'
+            }
+        ];
+
+        // Render guests on page load
+        function renderAllGuests() {
+            const grid = document.getElementById('allGuestsGrid');
+            
+            grid.innerHTML = '';
+            allGuestsData.forEach((guest) => {
+                const card = document.createElement('div');
+                card.className = 'guest-card';
+                card.innerHTML = `
+                    <div class="guest-image-container">
+                        <img src="${guest.image}" alt="${guest.name}" class="guest-image">
+                        
+                        <!-- Name Label (Always visible) -->
+                        <div class="guest-name-label">
+                            <h3>${guest.name}</h3>
+                        </div>
+                        
+                        <!-- Detail Overlay (Visible on Hover) -->
+                        <div class="guest-detail-overlay">
+                            <div></div>
+                            <div class="guest-details-content">
+                                <h3>${guest.name}</h3>
+                                <p class="title">${guest.title}</p>
+                                <p class="bio">${guest.bio}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAllGuests();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

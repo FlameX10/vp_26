@@ -9,3 +9,5 @@ export { GeometrySection } from './sections/GeometrySection';
 export { SymbolsSection } from './sections/SymbolsSection';
 export { ArchiveSection } from './sections/ArchiveSection';
 export { TransmutationSection } from './sections/TransmutationSection';
+export { PreviousGuestsSection } from './sections/PreviousGuestsSection';
+export { AllGuestsModal } from './sections/AllGuestsModal';

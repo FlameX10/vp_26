@@ -106,10 +106,67 @@
             }
         }
 
+        /* Navbar Toggle & Chain */
+        #nav-toggle {
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        #nav-toggle.rotate-180-active {
+            transform: rotate(180deg);
+        }
+
+        .chain-node {
+            opacity: 0;
+            transform: translateY(-20px) scale(0.8);
+            transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        .nav-visible .chain-node {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .nav-visible .chain-node:nth-of-type(1) { transition-delay: 0.1s; }
+        .nav-visible .chain-node:nth-of-type(2) { transition-delay: 0.2s; }
+        .nav-visible .chain-node:nth-of-type(3) { transition-delay: 0.3s; }
+        .nav-visible .chain-node:nth-of-type(4) { transition-delay: 0.4s; }
+        .nav-visible .chain-node:nth-of-type(5) { transition-delay: 0.5s; }
+        .nav-visible .chain-node:nth-of-type(6) { transition-delay: 0.6s; }
+
+        .chain-line {
+            height: 0;
+            transition: height 0.3s ease-out;
+        }
+        .nav-visible .chain-line {
+            height: 1.5rem; 
+            transition-delay: 0.15s; 
+        }
+        
+        .nav-visible .chain-line:nth-of-type(1) { transition-delay: 0.15s; }
+        .nav-visible .chain-line:nth-of-type(2) { transition-delay: 0.25s; }
+        .nav-visible .chain-line:nth-of-type(3) { transition-delay: 0.35s; }
+        .nav-visible .chain-line:nth-of-type(4) { transition-delay: 0.45s; }
+        .nav-visible .chain-line:nth-of-type(5) { transition-delay: 0.55s; }
+
+        /* GUEST SPEAKERS SECTION (3D HELIX SPIRAL) */
+        .scene-3d {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+        
+        .helix-group {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+
         .symbol-card {
             transition: background-color 0.5s ease; 
             backdrop-filter: blur(12px); 
-            position: absolute; 
+            position: absolute !important; /* Force absolute positioning */
             z-index: 10;
             width: 300px;
             height: 300px;
@@ -148,7 +205,7 @@
             filter: drop-shadow(0 0 2px #D4AF37);
         }
 
-        /* QUOTE STYLES */
+        /* Quote Floating Text Styles */
         .quote-container {
             position: absolute;
             top: 50%;
@@ -192,7 +249,7 @@
             text-transform: uppercase;
         }
 
-        /* ORB STYLES for Replace Images */
+        /* Alchemy Orb Base Styles */
         .alchemy-orb {
             width: 100%;
             height: 100%;
@@ -216,7 +273,7 @@
             pointer-events: none;
         }
 
-        /* Specific Materials */
+        /* Specific Orb Textures and Animations */
         .orb-lapis {
             background: url('https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=300&auto=format&fit=crop') no-repeat center center/cover;
             border-radius: 45% 55% 40% 60% / 50% 60% 40% 50%;
@@ -295,63 +352,6 @@
             will-change: transform, opacity;
             user-select: none;
         }
-        
-        /* 3D Helix Styles */
-        .scene-3d {
-            perspective: 1200px;
-            transform-style: preserve-3d;
-        }
-        .helix-group {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transform-style: preserve-3d;
-            will-change: transform;
-        }
-
-        /* Navbar Toggle & Chain */
-        #nav-toggle {
-            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-        }
-        #nav-toggle.rotate-180-active {
-            transform: rotate(180deg);
-        }
-
-        .chain-node {
-            opacity: 0;
-            transform: translateY(-20px) scale(0.8);
-            transition: opacity 0.4s ease-out, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            pointer-events: none;
-        }
-
-        .nav-visible .chain-node {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            pointer-events: auto;
-        }
-
-        /* UPDATED DELAYS FOR 6 NODES */
-        .nav-visible .chain-node:nth-of-type(1) { transition-delay: 0.1s; }
-        .nav-visible .chain-node:nth-of-type(2) { transition-delay: 0.2s; }
-        .nav-visible .chain-node:nth-of-type(3) { transition-delay: 0.3s; }
-        .nav-visible .chain-node:nth-of-type(4) { transition-delay: 0.4s; }
-        .nav-visible .chain-node:nth-of-type(5) { transition-delay: 0.5s; }
-        .nav-visible .chain-node:nth-of-type(6) { transition-delay: 0.6s; }
-
-        .chain-line {
-            height: 0;
-            transition: height 0.3s ease-out;
-        }
-        .nav-visible .chain-line {
-            height: 1.5rem; 
-            transition-delay: 0.15s; 
-        }
-        /* UPDATED LINE DELAYS */
-        .nav-visible .chain-line:nth-of-type(1) { transition-delay: 0.15s; }
-        .nav-visible .chain-line:nth-of-type(2) { transition-delay: 0.25s; }
-        .nav-visible .chain-line:nth-of-type(3) { transition-delay: 0.35s; }
-        .nav-visible .chain-line:nth-of-type(4) { transition-delay: 0.45s; }
-        .nav-visible .chain-line:nth-of-type(5) { transition-delay: 0.55s; }
 
         /* Gallery Styles */
         .gallery-item {
@@ -362,7 +362,7 @@
             background: #0a0a0a;
             transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-            aspect-ratio: 16/9; /* Changed to landscape */
+            aspect-ratio: 16/9; 
         }
 
         .gallery-item:hover {
@@ -421,7 +421,7 @@
             justify-content: center;
             color: #D4AF37;
             opacity: 0.7;
-            pointer-events: none; /* Ensure clicks pass through */
+            pointer-events: none; 
         }
         
         /* Scroll Reveal Animation Class */
@@ -441,10 +441,7 @@
             inset: 0; 
             width: 100%;
             height: 100%;
-            /* Solid background that covers the geometry */
-            /* UPDATED: Golden gradient instead of black */
             background: radial-gradient(circle at center, #F0E68C 0%, #D4AF37 50%, #8B6508 100%);
-            /* Start closed */
             clip-path: circle(0% at 50% 50%); 
             z-index: 30; 
             pointer-events: none;
@@ -453,22 +450,19 @@
         /* CINEMATIC VIDEO CONTAINER */
         #cinematic-container {
             position: absolute;
-            /* Padded from screen edges */
-            top: 120px; /* Below Navbar */
+            top: 120px; 
             left: 2rem;
             right: 2rem;
             bottom: 2rem;
             z-index: 40;
             opacity: 0;
             pointer-events: none; 
-            /* Aesthetic Golden Border */
             border: 1px solid rgba(212, 175, 55, 0.3);
             box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
             background: #000;
             overflow: hidden; 
         }
 
-        /* Inner ornamental border */
         #cinematic-container::after {
             content: '';
             position: absolute;
@@ -505,10 +499,9 @@
             z-index: 10;
         }
         
-        /* New Outside Title Style */
         #cinematic-title-outside {
             position: absolute;
-            top: 90px; /* Positioned between navbar and video box */
+            top: 90px; 
             left: 0;
             width: 100%;
             text-align: center;
@@ -528,111 +521,60 @@
             100% { stroke: currentColor; filter: drop-shadow(0 0 0 transparent); stroke-width: inherit; }
         }
 
-        /* NEW STYLES FOR SPONSORS CAROUSEL */
-        .sponsors-carousel-container {
+        /* UPDATED SPONSOR 3D STACK STYLES */
+        .scene {
+            perspective: 1400px;
             position: relative;
-            width: 100%;
-            overflow: hidden;
-            padding: 2rem 0;
         }
-        
-        .sponsors-carousel {
-            display: flex;
-            gap: 2rem;
-            animation: scrollLeft 40s linear infinite;
-            will-change: transform;
-        }
-        
-        .sponsors-carousel:hover {
-            animation-play-state: paused;
-        }
-        
-        @keyframes scrollLeft {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-        
-        .sponsor-card {
-            flex-shrink: 0;
-            width: 200px;
-            height: 200px;
-            background: linear-gradient(135deg, rgba(10, 10, 10, 0.6) 0%, rgba(20, 20, 20, 0.4) 100%);
+
+        /* Scoped to avoid conflicts with other .card classes */
+        .scene .card {
+            position: absolute;
+            left: 50%; /* Critical for centering */
+            top: 50%;  /* Critical for centering */
+            transition: 
+                transform 1s cubic-bezier(0.25, 0.1, 0.25, 1),
+                opacity 1s cubic-bezier(0.25, 0.1, 0.25, 1),
+                width 1s cubic-bezier(0.25, 0.1, 0.25, 1),
+                height 1s cubic-bezier(0.25, 0.1, 0.25, 1),
+                box-shadow 0.5s ease;
+            transform-style: preserve-3d;
+            will-change: transform, opacity;
+            background: linear-gradient(135deg, rgba(20,20,20,0.9), rgba(0,0,0,0.95)); /* Dark backdrop as per new video */
             border: 1px solid rgba(212, 175, 55, 0.3);
             backdrop-filter: blur(12px);
-            border-radius: 8px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 1.5rem;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
             overflow: hidden;
+            /* Initially hidden, JS will display active ones */
+            display: none;
         }
         
-        .sponsor-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, transparent 0%, rgba(212, 175, 55, 0.05) 100%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
+        .scene .card.active {
+            display: flex;
         }
-        
-        .sponsor-card:hover {
-            transform: translateY(-10px) scale(1.05);
-            border-color: rgba(212, 175, 55, 0.8);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 
-                        0 0 30px rgba(212, 175, 55, 0.2),
-                        inset 0 0 20px rgba(212, 175, 55, 0.1);
-        }
-        
-        .sponsor-card:hover::before {
-            opacity: 1;
-        }
-        
-        .sponsor-card img {
+
+        .scene .card img {
+            transition: all 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+            pointer-events: none;
             width: 100%;
             height: 100%;
             object-fit: contain;
-            filter: grayscale(40%) brightness(0.9);
-            transition: all 0.4s ease;
+            filter: none; /* Show logo colors */
         }
-        
-        .sponsor-card:hover img {
-            filter: grayscale(0%) brightness(1.1);
-        }
-        
-        .view-all-btn {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(184, 134, 11, 0.1) 100%);
-            border: 2px solid rgba(212, 175, 55, 0.4);
-            backdrop-filter: blur(12px);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+        /* CAROUSEL UTILS - Specific to guest carousel */
+        #guestCarouselTrack .group {
             position: relative;
-            overflow: hidden;
         }
         
-        .view-all-btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(184, 134, 11, 0.2) 100%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-        
-        .view-all-btn:hover {
-            border-color: rgba(212, 175, 55, 0.8);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2),
-                        inset 0 0 20px rgba(212, 175, 55, 0.1);
-            transform: translateY(-2px);
-        }
-        
-        .view-all-btn:hover::before {
-            opacity: 1;
+        @media (hover: none) {
+            #guestCarouselTrack .group { --reveal: 1; }
+            #guestCarouselTrack .group:active { --reveal: 1; }
         }
 
     </style>
@@ -1125,9 +1067,9 @@
                     </defs>
                     
                     <g id="geo-outer" class="geometry-path text-gold-700/50">
-                         <circle cx="300" cy="300" r="280" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 10" />
-                         <circle cx="300" cy="300" r="260" fill="none" stroke="currentColor" stroke-width="4" />
-                         <path d="M300 20 L300 40 M300 560 L300 580 M20 300 L40 300 M560 300 L580 300" stroke="currentColor" stroke-width="2" />
+                          <circle cx="300" cy="300" r="280" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 10" />
+                          <circle cx="300" cy="300" r="260" fill="none" stroke="currentColor" stroke-width="4" />
+                          <path d="M300 20 L300 40 M300 560 L300 580 M20 300 L40 300 M560 300 L580 300" stroke="currentColor" stroke-width="2" />
                     </g>
 
                     <g id="geo-tri1" class="geometry-path text-gold-500" filter="url(#glow)">
@@ -1183,7 +1125,7 @@
         <div class="h-px w-full max-w-[200px] md:max-w-xs bg-gradient-to-l from-transparent via-gold-500/50 to-gold-300"></div>
     </div>
 
-    <!-- NEW SECTION: The Prima Materia (3D Spiral) -->
+    <!-- NEW SECTION: The Prima Materia (3D Spiral) - RESTORED -->
     <section class="relative h-[1000vh] bg-charcoal z-10" id="symbols">
         <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center justify-center scene-3d perspective-3d">
             
@@ -1273,6 +1215,64 @@
         <div class="h-px w-full max-w-[200px] md:max-w-xs bg-gradient-to-l from-transparent via-gold-500/50 to-gold-300"></div>
     </div>
 
+    <!-- PREVIOUS GUESTS CAROUSEL SECTION (New Section) -->
+    <section class="relative py-24 bg-void z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h2 class="font-header text-4xl md:text-5xl text-gold-200 mb-2 tracking-widest">Previous Guests</h2>
+                <p class="text-gold-100/50 text-xs md:text-sm tracking-[0.3em] uppercase">Visionaries Who Shaped Our Journey</p>
+            </div>
+
+            <!-- Carousel Container -->
+            <div class="relative mx-auto max-w-6xl" id="previousGuestsCarousel" onmouseenter="pauseGuestCarousel()" onmouseleave="resumeGuestCarousel()">
+                <!-- Carousel -->
+                <div class="relative overflow-hidden">
+                    <div id="guestCarouselTrack" class="flex gap-4 md:gap-6 transition-transform duration-500 ease-out">
+                        <!-- Guest Cards will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Previous Button -->
+                    <button onclick="prevGuest()" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16 md:-translate-x-20 z-20 group hover:scale-110 transition-transform" aria-label="Previous guests">
+                        <div class="w-10 h-10 rounded-full border border-gold-500/30 flex items-center justify-center bg-black/30 backdrop-blur group-hover:border-gold-400 group-hover:bg-gold-500/10 transition-all">
+                            <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <!-- Next Button -->
+                    <button onclick="nextGuest()" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-16 md:translate-x-20 z-20 group hover:scale-110 transition-transform" aria-label="Next guests">
+                        <div class="w-10 h-10 rounded-full border border-gold-500/30 flex items-center justify-center bg-black/30 backdrop-blur group-hover:border-gold-400 group-hover:bg-gold-500/10 transition-all">
+                            <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Carousel Indicators -->
+                <div id="guestIndicators" class="flex justify-center gap-2 mt-6">
+                    <!-- Indicators will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- View All Button -->
+            <div class="flex justify-center mt-12">
+                <a href="previousguestspage.html" class="group relative px-8 py-3 overflow-hidden inline-block">
+                    <!-- Background gradient effect -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <!-- Border -->
+                    <div class="absolute inset-0 border border-gold-500/50 group-hover:border-gold-300 transition-colors duration-500"></div>
+                    <!-- Text -->
+                    <span class="relative z-10 font-header text-gold-300 group-hover:text-black tracking-widest text-sm uppercase transition-colors duration-500 block px-4">View All Guests</span>
+                    <!-- Shine effect -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- NEW SECTION: THE HERMETIC ARCHIVE (2-Column Scrolling Gallery) -->
     <section class="relative h-screen w-full bg-void z-20 flex flex-col overflow-hidden" id="archive">
         
@@ -1359,13 +1359,13 @@
         
         <div class="relative z-10 w-full max-w-7xl mx-auto px-6 flex flex-col gap-12">
             <div class="text-center mb-6">
-                <h2 class="font-header tracking-[0.3em] mb-4 text-sm font-semibold text-gold-500 uppercase">
+                <h2 class="font-header text-4xl md:text-6xl text-gold-200 mb-6 tracking-widest uppercase drop-shadow-lg">
                     OUR PREVIOUS SPONSORS
                 </h2>
             </div>
 
             <!-- 3D Sponsor Stack Carousel -->
-            <div class="scene relative w-full max-w-6xl mx-auto h-80 flex items-center justify-center" style="perspective: 1400px;">
+            <div class="scene relative w-full max-w-6xl mx-auto h-96 flex items-center justify-center"> <!-- Increased height for better visibility -->
                 <div id="sponsor-stack" class="relative w-full h-full"></div>
             </div>
 
@@ -1381,179 +1381,6 @@
             </div>
         </div>
     </section>
-
-    <style>
-        .scene .card {
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transition: 
-                transform 1s cubic-bezier(0.25, 0.1, 0.25, 1),
-                opacity 1s cubic-bezier(0.25, 0.1, 0.25, 1),
-                width 1s cubic-bezier(0.25, 0.1, 0.25, 1),
-                height 1s cubic-bezier(0.25, 0.1, 0.25, 1);
-            transform-style: preserve-3d;
-            will-change: transform, opacity;
-            background: linear-gradient(135deg, rgb(10, 10, 10) 0%, rgb(20, 20, 20) 100%);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            backdrop-filter: blur(12px);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.75rem;
-            overflow: hidden;
-        }
-        
-        .scene .card img {
-            transition: all 1s cubic-bezier(0.25, 0.1, 0.25, 1);
-            pointer-events: none;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            filter: grayscale(20%) brightness(0.95);
-            border-radius: 8px;
-        }
-        
-        .scene .card > div {
-            width: 100%;
-            height: 100%;
-            border-radius: 8px;
-        }
-    </style>
-
-    <script>
-        (function() {
-            const stack = document.getElementById("sponsor-stack");
-            const cardTemplates = [
-                { img: "Logos/1. TGH Logo White.png", alt: "The Global Hues" },
-                { img: "Logos/abp majha.webp", alt: "ABP Majha" },
-                { img: "Logos/akash byjus.png", alt: "Akash Byjus" },
-                { img: "Logos/bootstart.webp", alt: "Bootstart" },
-                { img: "Logos/Business_Sphere_Logo_final.png", alt: "Business Sphere" },
-                { img: "Logos/Copy of campus-times-pune-official-logo-round-2023.png", alt: "Campus Times" },
-                { img: "Logos/Dainik_Bhaskar.jpg", alt: "Dainik Bhaskar" },
-                { img: "Logos/Digital Prabhat_Logo.jpg", alt: "Digital Prabhat" },
-                { img: "Logos/entrepreneurs of india.png", alt: "Entrepreneurs of India" },
-                { img: "Logos/epunyanagari.png", alt: "Punyanagri" },
-                { img: "Logos/kumar pacific.jpg", alt: "Kumar Pacific Mall" },
-                { img: "Logos/MARKSMENDAILY-01 (2).png", alt: "Marksmen Daily" },
-                { img: "Logos/range.webp", alt: "Range Publicity" },
-                { img: "Logos/red-fm15.webp", alt: "Red FM" },
-                { img: "Logos/saamana-logo-mobile-1024x225.png", alt: "Saamana" },
-                { text: "SI", alt: "Sponsor SI" },
-                { text: "SN", alt: "Sponsor SN" },
-                { img: "Logos/StartupTalky_square_png.png", alt: "Startup Talky" },
-                { img: "Logos/Zee-24-taas.jpg", alt: "Zee 24 Taas" },
-                { img: "Logos/unstop.png", alt: "Unstop" }
-            ];
-            
-            let cards = [];
-            let positions = [];
-            
-            function init() {
-                stack.innerHTML = '';
-                cards = [];
-                positions = [];
-                
-                // Create 60 cards (3 full cycles of 20) for ultra-smooth wrapping
-                for (let i = 0; i < 60; i++) {
-                    const template = cardTemplates[i % cardTemplates.length];
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    
-                    if (template.img) {
-                        card.innerHTML = `<img src="${template.img}" alt="${template.alt}" />`;
-                    } else if (template.text) {
-                        card.innerHTML = `<div class="w-full h-full flex items-center justify-center">
-                            <span class="text-gold-300 text-4xl font-bold font-header">${template.text}</span>
-                        </div>`;
-                    }
-                    
-                    stack.appendChild(card);
-                    cards.push(card);
-                    positions.push(i - 30); // Center at position 0
-                }
-            }
-            
-            function render() {
-                cards.forEach((card, i) => {
-                    const pos = positions[i];
-                    const abs = Math.abs(pos);
-                    
-                    // Smoother scale curve with better center emphasis
-                    let scale;
-                    if (pos === 0) {
-                        scale = 1.2; // Center card bigger
-                    } else {
-                        const scaleFactor = 1 / (1 + abs * 0.18);
-                        scale = Math.max(0.5, scaleFactor);
-                    }
-                    
-                    // Calculate dimensions - RECTANGULAR SHAPE
-                    const baseWidth = 320;
-                    const baseHeight = 220;
-                    const width = baseWidth * scale;
-                    const height = baseHeight * scale;
-                    
-                    card.style.width = width + 'px';
-                    card.style.height = height + 'px';
-                    
-                    // Only show cards within range - REDUCED for fewer visible cards
-                    if (abs < 4) {
-                        card.style.display = 'flex';
-                        
-                        // Smoother spacing and depth - INCREASED spacing
-                        const xOffset = pos * 200 * (1 - abs * 0.01);
-                        const zOffset = -abs * 180;
-                        const yOffset = abs * 12;
-                        
-                        // Transform from center point of the card
-                        card.style.transform = `
-                            translate(-50%, -50%)
-                            translateX(${xOffset}px)
-                            translateY(${yOffset}px)
-                            translateZ(${zOffset}px)
-                            rotateY(${pos * 2}deg)
-                        `;
-                        
-                        // Smoother opacity curve
-                        const opacityFactor = 1 / (1 + abs * 0.2);
-                        card.style.opacity = Math.max(0.2, opacityFactor);
-                        card.style.zIndex = Math.floor(100 - abs * 10);
-                        
-                        // Add subtle shadow for depth
-                        const shadowBlur = 20 + abs * 10;
-                        const shadowOpacity = 0.3 - abs * 0.03;
-                        card.style.boxShadow = `0 ${abs * 5}px ${shadowBlur}px rgba(0,0,0,${Math.max(0, shadowOpacity)})`;
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            }
-            
-            function advance() {
-                // Move all positions to the left
-                positions = positions.map(p => p - 1);
-                
-                // Wrap cards from left to right
-                positions.forEach((pos, i) => {
-                    if (pos < -30) {
-                        const maxPos = Math.max(...positions);
-                        positions[i] = maxPos + 1;
-                    }
-                });
-                
-                render();
-            }
-            
-            init();
-            render();
-            
-            // Slower interval for smoother feel
-            setInterval(advance, 3500);
-        })();
-    </script>
 
     <footer class="bg-black py-12 border-t border-gold-900 relative z-10">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
@@ -1586,9 +1413,9 @@
         const geoCenter = document.getElementById('geo-center');
         const geoScatter = document.getElementById('geo-scatter');
         
-        const geoPortal = document.getElementById('geo-portal'); // The Wipe
-        const cinematicContainer = document.getElementById('cinematic-container'); // The Video Frame
-        const cinematicTitle = document.getElementById('cinematic-title-outside'); // The New Title
+        const geoPortal = document.getElementById('geo-portal'); 
+        const cinematicContainer = document.getElementById('cinematic-container'); 
+        const cinematicTitle = document.getElementById('cinematic-title-outside'); 
         const mainVideo = document.getElementById('main-video');
         
         const geoTitle = document.getElementById('geo-title');
@@ -1603,10 +1430,11 @@
         const textRing = document.getElementById('text-ring');
         const navToggleBtn = document.getElementById('nav-toggle');
         const mainNav = document.getElementById('main-nav');
-        const sponsorsSection = document.getElementById('sponsors'); // Added Reference
+        const sponsorsSection = document.getElementById('sponsors'); 
         
         // 2. GLOBAL VARIABLES
         let width, height;
+        // RETAINED ORIGINAL SPIRAL VALUES
         let itemSpacingY = 800; 
         const ITEM_ANGLE_STEP = 180; 
         const SPIRAL_RADIUS_BASE = 0.30; 
@@ -1617,7 +1445,6 @@
         let sparkles = [];
         const particleCount = 200;
         const mouse = { x: null, y: null, radius: 100 };
-        // Removed references to leadEl/goldEl since those elements are removed
         let isNavOpen = false;
 
         // 3. HELPER FUNCTIONS & LOGIC
@@ -1702,6 +1529,7 @@
                 const angleRad = angleDeg * (Math.PI / 180);
                 
                 const x = centerX + Math.cos(angleRad) * radiusX;
+                // Add zOffset like original to maintain look
                 const zOffset = Math.sin(angleRad) * 40; 
                 
                 if (first) {
@@ -1736,8 +1564,6 @@
             if(canvas) {
                 width = canvas.width = window.innerWidth;
                 
-                // FIXED: Set canvas height to the actual height of the sponsors section
-                // This ensures the background extends to cover all wrapped rows
                 if (sponsorsSection) {
                     height = canvas.height = Math.max(window.innerHeight, sponsorsSection.offsetHeight);
                 } else {
@@ -1843,7 +1669,7 @@
             }
         }
 
-        // 4. EVENT LISTENERS & INITIALIZATION
+        // 4. SCROLL EVENT HANDLERS
         window.addEventListener('resize', onResize);
         
         window.addEventListener('scroll', () => {
@@ -1912,13 +1738,13 @@
                    if (videoP > 0.01 && mainVideo) {
                        mainVideo.style.opacity = 1;
                        if (mainVideo.paused) {
-                            mainVideo.play().catch(e => console.log("Auto-play prevented", e));
+                           mainVideo.play().catch(e => console.log("Auto-play prevented", e));
                        }
                    }
                }
             }
 
-            // Spiral Section
+            // Spiral Section - RESTORED ORIGINAL LOGIC
             if (symbolSection) {
                 const rect = symbolSection.getBoundingClientRect();
                 const totalHeight = rect.height - viewHeight;
@@ -2016,17 +1842,6 @@
 
         document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
 
-        // NEW: Sponsor Row Animation Observer
-        const sponsorObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) {
-                    entry.target.classList.add('active-row');
-                }
-            })
-        }, { threshold: 0.2 });
-
-        document.querySelectorAll('.sponsor-row').forEach(row => sponsorObserver.observe(row));
-
         if(canvas) {
             window.addEventListener('mousemove', (e) => {
                 const rect = canvas.getBoundingClientRect();
@@ -2076,15 +1891,10 @@
             });
         }
 
-        // Boot
-        onResize();
-        if(ctx) {
-            initParticles();
-            animate();
-        }
-        initRandomGlows();
+        // ===================================
+        // MODAL MANAGEMENT
+        // ===================================
 
-        // Modal Management
         const registerModal = document.getElementById('registerModal');
         const studentTypeModal = document.getElementById('studentTypeModal');
         const openStudentTypeBtn = document.getElementById('openStudentTypeModal');
@@ -2093,7 +1903,6 @@
         const closeRegisterModalBtn2 = document.getElementById('closeRegisterModal2');
         let selectedStudentType = null;
 
-        // Student Type Modal Functions
         function openStudentTypeModal() {
             studentTypeModal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
@@ -2110,14 +1919,12 @@
             openRegisterModal(type);
         }
 
-        // How to Register Modal Functions
         function openRegisterModal(studentType) {
             const nonViitSection = document.getElementById('section-non-viit');
             const viitSection = document.getElementById('section-viit');
             const divider = document.getElementById('section-divider');
             const videoSection = document.getElementById('videoSection');
             
-            // Show/hide sections based on student type
             if (studentType === 'non-viit') {
                 nonViitSection.style.display = 'block';
                 viitSection.style.display = 'none';
@@ -2129,7 +1936,6 @@
                 divider.style.display = 'none';
                 videoSection.style.display = 'none';
             } else {
-                // Show both if no type selected (from "How to register?" link)
                 nonViitSection.style.display = 'block';
                 viitSection.style.display = 'block';
                 divider.style.display = 'block';
@@ -2145,19 +1951,11 @@
             document.body.style.overflow = 'auto';
         }
 
-        // Open student type modal on Register button click
         openStudentTypeBtn.addEventListener('click', openStudentTypeModal);
-
-        // Open register modal from "How to register?" link (show all sections)
         openRegisterModalBtn.addEventListener('click', () => openRegisterModal(null));
-
-        // Close register modal on X button click
         closeRegisterModalBtn.addEventListener('click', closeModal);
-
-        // Close register modal on footer button click
         closeRegisterModalBtn2.addEventListener('click', closeModal);
 
-        // Close modals on Escape key
         document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 if (!studentTypeModal.classList.contains('hidden')) {
@@ -2168,19 +1966,274 @@
             }
         });
 
-        // Close student type modal when clicking outside
         studentTypeModal.addEventListener('click', function(event) {
             if (event.target === studentTypeModal) {
                 closeStudentTypeModal();
             }
         });
 
-        // Close register modal when clicking outside
         registerModal.addEventListener('click', function(event) {
             if (event.target === registerModal) {
                 closeModal();
             }
         });
+
+        // ===================================
+        // PREVIOUS GUESTS CAROUSEL LOGIC
+        // ===================================
+
+        const previousGuestsData = [
+            { id: 1, name: 'Rajan Chopra', title: 'Quantum Computing Educator', image: '/guest-images/rajanchopra.png', bio: 'Expert in Quantum Computing education and innovation.' },
+            { id: 2, name: 'Shivangi Narula', title: 'Founder, Skilldify', image: '/guest-images/shivanginarula.png', bio: 'Founder of Skilldify, empowering learners through innovative skill development.' },
+            { id: 3, name: 'Mr. Vinayak Pai', title: 'Managing Director & CEO, Tata Projects', image: '/guest-images/vinayakpai.png', bio: 'Leading infrastructure and project management at Tata Projects.' },
+            { id: 4, name: 'Dr. Sanjay Arora', title: 'Founder, Shell Ad Inc', image: '/guest-images/sanjayarora.png', bio: 'Founder of Shell Ad Inc, pioneering digital advertising solutions.' },
+            { id: 5, name: 'Raj Vikramaditya (Striver)', title: 'Founder & Educator, TakeUForward', image: '/guest-images/rajvikramaditya.png', bio: 'Founder of TakeUForward, empowering students with competitive programming education.' },
+            { id: 6, name: 'Mr. Gaurav Chaudhary', title: 'Founder, Technical Guruji', image: '/guest-images/gauravchoudhary.png', bio: 'Indian YouTube personality, Forbes India 30 under 30, 22+ million subscribers.' },
+            { id: 7, name: 'Maj. Gen. Yash Mor', title: 'CEO, Save the Himalayas Foundation', image: '/guest-images/yashmor.png', bio: 'Strong military and protective services professional skilled in Crisis Management.' },
+            { id: 8, name: 'Mr. Jagdish Mitra', title: 'Chief Strategy Officer, Tech Mahindra', image: '/guest-images/jagdishmitra.png', bio: 'Previously CEO of CanvasM. 25 years of career spanning sales, business development and large deals.' },
+            { id: 9, name: 'Mrs. Kanika Tekriwal', title: 'CEO, JetsetGo', image: '/guest-images/kanikatekriwal.png', bio: 'Youngest richest woman in India. Founded India\'s first aircraft leasing organization.' },
+            { id: 10, name: 'Mr. Ishan Sharma', title: 'Founder, MarkitUp Media', image: '/guest-images/ishansharma.png', bio: 'Author of bestselling book "Crush It on LinkedIn". YouTuber and Educator with 90+ million reach.' },
+            { id: 11, name: 'Mr. Sandeep Jain', title: 'Founder & CEO, GeeksforGeeks', image: '/guest-images/sandeepjain.png', bio: 'IIT Roorkee alumnus and founder of GeeksforGeeks. Worked with DE Shaw and Co.' },
+            { id: 12, name: 'Mr. Nilesh Vohra', title: 'Blockchain & Web3 Influencer', image: '/guest-images/nileshvohra.png', bio: 'Senior industry leader & Technologist. 20 years corporate span including VP & Head of IT at Vodafone.' },
+            { id: 13, name: 'Mr. Anshul Rustaggi', title: 'Founder, Totality Corp', image: '/guest-images/anshulrustaggii.png', bio: 'Enthusiast in Virtual Gaming. Developing ZionVerse metaverse gaming system.' },
+            { id: 14, name: 'Mr. Vishnu Korde', title: 'CEO & Chief Architect, StackOS', image: '/guest-images/vishnukorde.png', bio: 'Harvard University alumnus. Skilled in Cryptography, DevOps, Business Planning.' },
+            { id: 15, name: 'Mr. Harish Uthayakumar', title: 'Co-Founder, BlueLearn', image: '/guest-images/harishuthayakumar.png', bio: 'Featured in Forbes 30U30 Asia. Co-founder of Bluelearn.' },
+            { id: 16, name: 'Mr. Rishabh Jain', title: 'Creator, Labour Law Advisor', image: '/guest-images/rishabhjain.png', bio: 'Entrepreneur at Qriyo (EdTech) and Quick Payroll. 3+ million YouTube subscribers.' },
+            { id: 17, name: 'Mr. Ashok Ramchandran', title: 'CEO & President, Schindler India', image: '/guest-images/ashokramchandran.png', bio: '30+ years corporate experience. Named one of India\'s brightest business leaders under 40.' },
+            { id: 18, name: 'Mr. Anant Ladha', title: 'Founder, Invest Aaj for Kal', image: '/guest-images/anantladha.png', bio: 'National bestselling author. Founder and CEO of Invest Aaj for Kal with 2M+ subscribers.' },
+            { id: 19, name: 'Mr. Aditya Arora', title: 'CEO, Faad Network', image: '/guest-images/adityaarora.png', bio: 'Angel Investor and CEO of Faad Network. Youngest nominee for Padma Shri Award.' },
+            { id: 20, name: 'Mr. Shreyans Sancheti', title: 'Co-Founder, BlueLearn', image: '/guest-images/shreyanssancheti.png', bio: 'TEDx Speaker, BITS Pilani Goa Alumni, and Co-Founder of Bluelearn.' }
+        ];
+
+        let guestCarouselIndex = 0;
+        const guestCarouselItemsPerView = 3;
+        let guestCarouselAutoScroll = null;
+
+        function renderGuestCarousel() {
+            const track = document.getElementById('guestCarouselTrack');
+            const indicators = document.getElementById('guestIndicators');
+            
+            track.innerHTML = '';
+            indicators.innerHTML = '';
+
+            const maxIndex = Math.ceil(previousGuestsData.length - guestCarouselItemsPerView);
+            const displayedGuests = previousGuestsData.slice(guestCarouselIndex, guestCarouselIndex + guestCarouselItemsPerView);
+
+            displayedGuests.forEach((guest) => {
+                const card = document.createElement('div');
+                card.className = 'flex-1 min-w-0 transition-all duration-500 ease-out';
+                card.innerHTML = `
+                    <div class="bg-black/40 backdrop-blur border border-gold-500/20 rounded-lg overflow-hidden transition-all duration-500 h-full flex flex-col group">
+                        <div class="relative overflow-hidden bg-gold-900/10 aspect-square flex-1">
+                            <img src="${guest.image}" alt="${guest.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-header text-gold-300 text-sm md:text-base mb-2 tracking-widest">${guest.name}</h3>
+                            <p class="text-gray-400 text-xs tracking-wide">${guest.title}</p>
+                        </div>
+                    </div>
+                `;
+                track.appendChild(card);
+            });
+
+            const numSlides = Math.ceil(previousGuestsData.length / guestCarouselItemsPerView);
+            const currentSlide = guestCarouselIndex / guestCarouselItemsPerView;
+            for (let i = 0; i < numSlides; i++) {
+                const indicator = document.createElement('button');
+                const slideIndex = i * guestCarouselItemsPerView;
+                indicator.onclick = () => goToGuestSlide(slideIndex);
+                indicator.className = `h-1.5 rounded-full transition-all duration-300 ${
+                    currentSlide === i ? 'w-8 bg-gold-500' : 'w-2 bg-gold-500/30 hover:bg-gold-500/60'
+                }`;
+                indicators.appendChild(indicator);
+            }
+        }
+
+        function nextGuest() {
+            const maxIndex = Math.ceil(previousGuestsData.length - guestCarouselItemsPerView);
+            guestCarouselIndex = guestCarouselIndex >= maxIndex ? 0 : guestCarouselIndex + 3;
+            clearInterval(guestCarouselAutoScroll);
+            renderGuestCarousel();
+            startGuestAutoScroll();
+        }
+
+        function prevGuest() {
+            const maxIndex = Math.ceil(previousGuestsData.length - guestCarouselItemsPerView);
+            guestCarouselIndex = guestCarouselIndex === 0 ? 18 : guestCarouselIndex - 3;
+            clearInterval(guestCarouselAutoScroll);
+            renderGuestCarousel();
+            startGuestAutoScroll();
+        }
+
+        function goToGuestSlide(index) {
+            guestCarouselIndex = index;
+            clearInterval(guestCarouselAutoScroll);
+            renderGuestCarousel();
+            startGuestAutoScroll();
+        }
+
+        function pauseGuestCarousel() {
+            clearInterval(guestCarouselAutoScroll);
+        }
+
+        function resumeGuestCarousel() {
+            startGuestAutoScroll();
+        }
+
+        function startGuestAutoScroll() {
+            guestCarouselAutoScroll = setInterval(() => {
+                const maxIndex = Math.ceil(previousGuestsData.length - guestCarouselItemsPerView);
+                guestCarouselIndex = guestCarouselIndex >= maxIndex ? 0 : guestCarouselIndex + 3;
+                renderGuestCarousel();
+            }, 5000);
+        }
+
+        // ===================================
+        // NEW SPONSOR STACK LOGIC
+        // ===================================
+        (function() {
+            const stack = document.getElementById("sponsor-stack");
+            const cardTemplates = [
+                { img: "Logos/1. TGH Logo White.png", alt: "The Global Hues" },
+                { img: "Logos/abp majha.webp", alt: "ABP Majha" },
+                { img: "Logos/akash byjus.png", alt: "Akash Byjus" },
+                { img: "Logos/bootstart.webp", alt: "Bootstart" },
+                { img: "Logos/Business_Sphere_Logo_final.png", alt: "Business Sphere" },
+                { img: "Logos/Copy of campus-times-pune-official-logo-round-2023.png", alt: "Campus Times" },
+                { img: "Logos/Dainik_Bhaskar.jpg", alt: "Dainik Bhaskar" },
+                { img: "Logos/Digital Prabhat_Logo.jpg", alt: "Digital Prabhat" },
+                { img: "Logos/entrepreneurs of india.png", alt: "Entrepreneurs of India" },
+                { img: "Logos/epunyanagari.png", alt: "Punyanagri" },
+                { img: "Logos/kumar pacific.jpg", alt: "Kumar Pacific Mall" },
+                { img: "Logos/MARKSMENDAILY-01 (2).png", alt: "Marksmen Daily" },
+                { img: "Logos/range.webp", alt: "Range Publicity" },
+                { img: "Logos/red-fm15.webp", alt: "Red FM" },
+                { img: "Logos/saamana-logo-mobile-1024x225.png", alt: "Saamana" },
+                { text: "SI", alt: "Sponsor SI" },
+                { text: "SN", alt: "Sponsor SN" },
+                { img: "Logos/StartupTalky_square_png.png", alt: "Startup Talky" },
+                { img: "Logos/Zee-24-taas.jpg", alt: "Zee 24 Taas" },
+                { img: "Logos/unstop.png", alt: "Unstop" }
+            ];
+            
+            let cards = [];
+            let positions = [];
+            
+            function init() {
+                if(!stack) return;
+                stack.innerHTML = '';
+                cards = [];
+                positions = [];
+                
+                // Create 60 cards (3 full cycles of 20) for ultra-smooth wrapping
+                for (let i = 0; i < 60; i++) {
+                    const template = cardTemplates[i % cardTemplates.length];
+                    const card = document.createElement('div');
+                    card.className = 'card'; // Use only 'card' to match scoped CSS
+                    
+                    if (template.img) {
+                        card.innerHTML = `<img src="${template.img}" alt="${template.alt}" />`;
+                    } else if (template.text) {
+                        card.innerHTML = `<div class="w-full h-full flex items-center justify-center">
+                            <span class="text-gold-300 text-4xl font-bold font-header">${template.text}</span>
+                        </div>`;
+                    }
+                    
+                    stack.appendChild(card);
+                    cards.push(card);
+                    positions.push(i - 30); // Center at position 0
+                }
+            }
+            
+            function render() {
+                cards.forEach((card, i) => {
+                    const pos = positions[i];
+                    const abs = Math.abs(pos);
+                    
+                    let scale;
+                    if (pos === 0) {
+                        scale = 1.2; 
+                    } else {
+                        const scaleFactor = 1 / (1 + abs * 0.18);
+                        scale = Math.max(0.5, scaleFactor);
+                    }
+                    
+                    const baseWidth = 320;
+                    const baseHeight = 220;
+                    const width = baseWidth * scale;
+                    const height = baseHeight * scale;
+                    
+                    card.style.width = width + 'px';
+                    card.style.height = height + 'px';
+                    
+                    if (abs <= 3) {
+                        // Apply specific transform styles inline to override any potential conflicts
+                        card.style.display = 'flex';
+                        
+                        // Increase x spacing for better coverflow effect
+                        const xOffset = pos * 220; // Tight spacing for overlap
+                        const zOffset = -abs * 200;
+                        
+                        // Rotate side cards inwards to face center
+                        // Left cards (pos < 0) rotate positive deg
+                        // Right cards (pos > 0) rotate negative deg
+                        const rotation = -pos * 35;
+
+                        card.style.transform = `
+                            translate(-50%, -50%)
+                            translateX(${xOffset}px)
+                            translateZ(${zOffset}px)
+                            rotateY(${rotation}deg)
+                        `;
+                        
+                        const opacityFactor = pos === 0 ? 1 : 0.6;
+                        card.style.opacity = opacityFactor;
+                        card.style.zIndex = Math.floor(100 - abs * 10);
+                        
+                        if(pos === 0) {
+                            card.style.border = '2px solid #D4AF37';
+                            card.style.boxShadow = '0 0 40px rgba(212, 175, 55, 0.6)';
+                            card.style.background = 'rgba(255, 255, 255, 1)'; // Brightest white for center
+                        } else {
+                             card.style.border = '1px solid rgba(212, 175, 55, 0.3)';
+                             card.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
+                             card.style.background = 'rgba(255, 255, 255, 0.8)'; // Slightly dimmed white
+                        }
+
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+            
+            function advance() {
+                positions = positions.map(p => p - 1);
+                
+                positions.forEach((pos, i) => {
+                    if (pos < -30) {
+                        const maxPos = Math.max(...positions);
+                        positions[i] = maxPos + 1;
+                    }
+                });
+                
+                render();
+            }
+            
+            init();
+            render();
+            
+            setInterval(advance, 3500);
+        })();
+
+        // Boot Main
+        onResize();
+        if(ctx) {
+            initParticles();
+            animate();
+        }
+        initRandomGlows();
+        renderGuestCarousel();
+        startGuestAutoScroll();
 
     </script>
 </body>

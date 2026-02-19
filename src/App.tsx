@@ -7,12 +7,15 @@ import { GeometrySection } from './components/sections/GeometrySection';
 import { SymbolsSection } from './components/sections/SymbolsSection';
 import { ArchiveSection } from './components/sections/ArchiveSection';
 import { TransmutationSection } from './components/sections/TransmutationSection';
+import { PreviousGuestsSection } from './components/sections/PreviousGuestsSection';
+import { AllGuestsModal } from './components/sections/AllGuestsModal';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { initRandomGlows } from './utils/animationUtils';
 import './App.css';
 
 function App() {
   const [isNavOpen, setIsNavOpen] = useState(false);
+  const [isGuestsModalOpen, setIsGuestsModalOpen] = useState(false);
 
   useScrollReveal();
 
@@ -53,6 +56,15 @@ function App() {
 
       {/* Separator 2 */}
       <Separator className="bg-void/50 backdrop-blur-sm -mt-24 mb-12" />
+
+      {/* Previous Guests Section */}
+      <PreviousGuestsSection onViewAll={() => setIsGuestsModalOpen(true)} />
+
+      {/* All Guests Modal */}
+      <AllGuestsModal 
+        isOpen={isGuestsModalOpen} 
+        onClose={() => setIsGuestsModalOpen(false)} 
+      />
 
       {/* Archive Section */}
       <ArchiveSection />
